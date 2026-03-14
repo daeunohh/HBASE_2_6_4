@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -110,7 +112,7 @@ public class MobFileCache {
         MobConstants.DEFAULT_MOB_CACHE_EVICT_PERIOD); // in seconds
       evictRemainRatio = conf.getFloat(MobConstants.MOB_CACHE_EVICT_REMAIN_RATIO,
         MobConstants.DEFAULT_EVICT_REMAIN_RATIO);
-      if (evictRemainRatio < 0.0) {
+      if (((KnobRuntime.check(UUID.fromString("bd2f329f-efb4-3443-8a4b-7109166cccab"))) ? ((evictRemainRatio) < (0.0)) : (evictRemainRatio < 0.0))) {
         evictRemainRatio = 0.0f;
         LOG.warn(MobConstants.MOB_CACHE_EVICT_REMAIN_RATIO + " is less than 0.0, 0.0 is used.");
       } else if (evictRemainRatio > 1.0) {
@@ -134,6 +136,9 @@ public class MobFileCache {
    * threshold.
    */
   public void evict() {
+if(KnobRuntime.check(java.util.UUID.fromString("b3b3b0e8-ee89-3e2a-b419-41d3e20fa6ba"))) {
+return;
+}
     if (isCacheEnabled) {
       // Ensure only one eviction at a time
       if (!evictionLock.tryLock()) {
@@ -150,9 +155,29 @@ public class MobFileCache {
         int start = (int) (mobFileMaxCacheSize * evictRemainRatio);
         if (start >= 0) {
           for (int i = start; i < files.size(); i++) {
+if(KnobRuntime.check(java.util.UUID.fromString("75ef41d7-b27c-3577-8ca6-89e016730ced"))) {
+i = -1;
+}
+if(KnobRuntime.check(java.util.UUID.fromString("62e15a01-ca73-3d92-b440-cfb00b501214"))) {
+i -= 1;
+}
+if(KnobRuntime.check(java.util.UUID.fromString("bceb8d6e-a889-3c6e-903c-c9e8124965b1"))) {
+i = 0;
+}
             String name = files.get(i).getFileName();
             CachedMobFile evictedFile = map.remove(name);
             if (evictedFile != null) {
+if(KnobRuntime.check(java.util.UUID.fromString("8bec657f-2f11-3361-be5c-fcaf15962250"))) {
+try {
+    java.lang.reflect.Field field = evictedFile.getClass().getDeclaredField("accessCount");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(evictedFile));
+    field.set(evictedFile, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
               evictedFiles.add(evictedFile);
             }
           }
@@ -163,6 +188,17 @@ public class MobFileCache {
       // EvictionLock is released. Close the evicted files one by one.
       // The closes are sync in the closeFile method.
       for (CachedMobFile evictedFile : evictedFiles) {
+if(KnobRuntime.check(java.util.UUID.fromString("2affc4f5-9dfd-3994-8220-ae701b255431"))) {
+try {
+    java.lang.reflect.Field field = evictedFile.getClass().getDeclaredField("accessCount");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(evictedFile));
+    field.set(evictedFile, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
         closeFile(evictedFile);
       }
       evictedFileCount.add(evictedFiles.size());
@@ -181,6 +217,9 @@ public class MobFileCache {
         lockEntry = keyLock.getLockEntry(hashFileName(fileName));
         CachedMobFile evictedFile = map.remove(fileName);
         if (evictedFile != null) {
+if(KnobRuntime.check(java.util.UUID.fromString("0a1f32c1-b9d4-394f-b840-e0337e511fac"))) {
+throw new java.io.IOException("Injected exception");
+}
           evictedFile.close();
           evictedFileCount.increment();
         }
@@ -188,6 +227,17 @@ public class MobFileCache {
         LOG.error("Failed to evict the file " + fileName, e);
       } finally {
         if (lockEntry != null) {
+if(KnobRuntime.check(java.util.UUID.fromString("5c5fcba4-d206-32e1-bedf-871b401c25e1"))) {
+try {
+    java.lang.reflect.Field field = lockEntry.getClass().getDeclaredField("numWaiters");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(lockEntry));
+    field.set(lockEntry, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
           keyLock.releaseLockEntry(lockEntry);
         }
       }
@@ -203,6 +253,9 @@ public class MobFileCache {
    */
   public MobFile openFile(FileSystem fs, Path path, CacheConfig cacheConf,
     StoreContext storeContext) throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("dad67a3b-1211-31a5-b935-9e9647fd5d5c"))) {
+throw new java.io.IOException("Injected exception");
+}
     StoreFileTracker sft = StoreFileTrackerFactory.create(conf, false, storeContext);
     if (!isCacheEnabled) {
       MobFile mobFile = MobFile.create(fs, path, conf, cacheConf, sft);
@@ -225,6 +278,9 @@ public class MobFileCache {
             miss.increment();
           }
         }
+if(KnobRuntime.check(java.util.UUID.fromString("65467393-4c31-315f-a0f6-2caa07a00e23"))) {
+throw new java.io.IOException("Injected exception");
+}
         cached.open();
         cached.access(count.incrementAndGet());
       } finally {
@@ -257,6 +313,9 @@ public class MobFileCache {
   }
 
   public void shutdown() {
+if(KnobRuntime.check(java.util.UUID.fromString("51582623-5665-32d7-a120-3d7d5e166968"))) {
+return;
+}
     this.scheduleThreadPool.shutdown();
     for (int i = 0; i < 100; i++) {
       if (!this.scheduleThreadPool.isShutdown()) {
@@ -281,6 +340,9 @@ public class MobFileCache {
    * @return The count of the cached mob files.
    */
   public int getCacheSize() {
+if(KnobRuntime.check(java.util.UUID.fromString("77e6a2fb-663d-386f-a4e9-5059c64146f8"))) {
+return 0;
+}
     return map == null ? 0 : map.size();
   }
 

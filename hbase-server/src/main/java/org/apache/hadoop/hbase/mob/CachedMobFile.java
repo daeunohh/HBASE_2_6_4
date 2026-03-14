@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicLong;
@@ -55,7 +57,7 @@ public class CachedMobFile extends MobFile implements Comparable<CachedMobFile> 
 
   @Override
   public int compareTo(CachedMobFile that) {
-    if (this.accessCount == that.accessCount) return 0;
+    if (((KnobRuntime.check(UUID.fromString("6b354b09-62c7-3a01-9cd6-d4a5762ff429"))) ? ((this.accessCount) == (that.accessCount)) : (this.accessCount == that.accessCount))) return 0;
     return this.accessCount < that.accessCount ? 1 : -1;
   }
 
@@ -86,6 +88,9 @@ public class CachedMobFile extends MobFile implements Comparable<CachedMobFile> 
    */
   @Override
   public void open() throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("b7ebf31b-e7f0-3895-9a4b-ace8d58449bc"))) {
+return;
+}
     super.open();
     referenceCount.incrementAndGet();
   }
@@ -96,6 +101,9 @@ public class CachedMobFile extends MobFile implements Comparable<CachedMobFile> 
    */
   @Override
   public void close() throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("ce564769-f9c8-354a-8606-ec046eda4a4d"))) {
+return;
+}
     long refs = referenceCount.decrementAndGet();
     if (refs == 0) {
       super.close();

@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.executor;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import org.apache.yetus.audience.InterfaceAudience;
 
@@ -325,6 +327,9 @@ public enum EventType {
   }
 
   ExecutorType getExecutorServiceType() {
+if(KnobRuntime.check(java.util.UUID.fromString("4d6e72eb-800f-3bb0-8d68-a64bce8ea043"))) {
+return null;
+}
     return this.executor;
   }
 }

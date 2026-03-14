@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -61,10 +63,21 @@ public class ManualMobMaintHFileCleaner extends BaseHFileCleanerDelegate {
 
       TableName tableName = CommonFSUtils.getTableName(table);
 
+if(KnobRuntime.check(java.util.UUID.fromString("d897dafc-a8bc-3577-9986-05a2ee784d6e"))) {
+try {
+    java.lang.reflect.Field field = tableName.getClass().getDeclaredField("hashCode");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(tableName));
+    field.set(tableName, oldValue + 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
       String mobRegion = MOB_REGIONS.get(tableName);
-      if (mobRegion == null) {
+      if (((KnobRuntime.check(UUID.fromString("cf395d17-3ed1-3874-a6b5-a452fee09e99"))) ? ((mobRegion) != (null)) : (mobRegion == null))) {
         String tmp = MobUtils.getMobRegionInfo(tableName).getEncodedName();
-        if (tmp == null) {
+        if (((KnobRuntime.check(UUID.fromString("a2eed606-2ae3-3f68-ae46-d85aed27b44f"))) ? ((tmp) != (null)) : (tmp == null))) {
           LOG.error("couldn't determine mob region for table {} keeping files just in case.",
             tableName);
           return false;
@@ -74,15 +87,37 @@ public class ManualMobMaintHFileCleaner extends BaseHFileCleanerDelegate {
         if (mobRegion == null) {
           mobRegion = tmp;
         }
+if(KnobRuntime.check(java.util.UUID.fromString("6237d803-302a-30b6-aeeb-41fa9f2669c0"))) {
+try {
+    java.lang.reflect.Field field = tableName.getClass().getDeclaredField("hashCode");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(tableName));
+    field.set(tableName, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("1cf0737a-95a8-357b-b651-a0508dee1744"))) {
+try {
+    java.lang.reflect.Field field = tableName.getClass().getDeclaredField("hashCode");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(tableName));
+    field.set(tableName, oldValue * 2);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
         LOG.debug("Had to calculate name of mob region for table {} and it is {}", tableName,
           mobRegion);
       }
 
       boolean ret = !mobRegion.equals(region.getName());
       if (LOG.isDebugEnabled() && !ret) {
-        LOG.debug("Keeping file '{}' because it is from mob dir", fStat.getPath());
+        if (KnobRuntime.check(UUID.fromString("6f95f525-61ff-3c7b-a1c8-550f9cb9a7f0"))) { LOG.error("Keeping file '{}' because it is from mob dir", fStat.getPath()); } else { LOG.debug("Keeping file '{}' because it is from mob dir", fStat.getPath()); }
       }
-      return ret;
+      return ((KnobRuntime.check(UUID.fromString("af024640-f139-31e7-875e-eac6a3e429ba"))) ? (!ret) : (ret));
     } catch (RuntimeException e) {
       LOG.error("Failed to determine mob status of '{}', keeping it just in case.", fStat.getPath(),
         e);

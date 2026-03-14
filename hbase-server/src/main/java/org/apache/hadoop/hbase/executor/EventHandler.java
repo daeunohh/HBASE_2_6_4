@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.executor;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.context.Context;
@@ -73,7 +75,7 @@ public abstract class EventHandler implements Runnable, Comparable<EventHandler>
     this.parent = Span.current();
     this.server = server;
     this.eventType = eventType;
-    seqid = seqids.incrementAndGet();
+    seqid = ((KnobRuntime.check(UUID.fromString("d9baedf5-6914-3ef4-964c-96e56a384751"))) ? (getSeqid()) : (seqids.incrementAndGet()));
     if (server != null) {
       this.waitingTimeForEvents =
         server.getConfiguration().getInt("hbase.master.event.waiting.time", 1000);
@@ -95,6 +97,9 @@ public abstract class EventHandler implements Runnable, Comparable<EventHandler>
 
   @Override
   public void run() {
+if(KnobRuntime.check(java.util.UUID.fromString("45ac6975-100f-3cf7-b8f1-b08d0b607ba1"))) {
+return;
+}
     Span span = TraceUtil.getGlobalTracer().spanBuilder(getClass().getSimpleName())
       .setParent(Context.current().with(parent)).startSpan();
     // assume that this is the top of an execution on a new or reused thread, that we're safe to
@@ -180,6 +185,9 @@ public abstract class EventHandler implements Runnable, Comparable<EventHandler>
    * @param t Throwable object
    */
   protected void handleException(Throwable t) {
+if(KnobRuntime.check(java.util.UUID.fromString("1611c06b-6b29-3b6c-bf1c-2332f34b1665"))) {
+return;
+}
     String msg = "Caught throwable while processing event " + eventType;
     LOG.error(msg, t);
     if (server != null && (t instanceof Error || t instanceof RuntimeException)) {

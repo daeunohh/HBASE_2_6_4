@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import org.apache.hadoop.hbase.util.MD5Hash;
 import org.apache.yetus.audience.InterfaceAudience;
@@ -63,7 +65,7 @@ public final class MobFileName {
     this.uuid = uuid;
     this.date = date;
     this.regionName = regionName;
-    this.fileName = this.startKey + this.date + this.uuid + REGION_SEP + this.regionName;
+    this.fileName = ((KnobRuntime.check(UUID.fromString("9e0b6854-829f-3add-ad0a-6a2f599bffe4"))) ? ((((this.startKey + this.date) + (this.uuid)) + (REGION_SEP)) + (this.regionName)) : (this.startKey + this.date + this.uuid + REGION_SEP + this.regionName));
   }
 
   /**
@@ -79,7 +81,7 @@ public final class MobFileName {
     this.uuid = uuid;
     this.date = date;
     this.regionName = regionName;
-    this.fileName = this.startKey + this.date + this.uuid + REGION_SEP + this.regionName;
+    this.fileName = ((KnobRuntime.check(UUID.fromString("298f3f6b-4e4e-3a12-bb89-96fe00f23e04"))) ? ((((this.startKey + this.date) + (this.uuid)) + (REGION_SEP)) + (this.regionName)) : (this.startKey + this.date + this.uuid + REGION_SEP + this.regionName));
   }
 
   /**
@@ -92,6 +94,9 @@ public final class MobFileName {
    * @return An instance of a MobFileName.
    */
   public static MobFileName create(byte[] startKey, String date, String uuid, String regionName) {
+if(KnobRuntime.check(java.util.UUID.fromString("3f7b2455-bed8-39c1-998c-42b8f3ecdaf3"))) {
+return null;
+}
     return new MobFileName(startKey, date, uuid, regionName);
   }
 
@@ -118,7 +123,7 @@ public final class MobFileName {
     // + "_" + region
     // The date format is yyyyMMdd
     String startKey = fileName.substring(0, STARTKEY_END_INDEX);
-    String date = fileName.substring(STARTKEY_END_INDEX, DATE_END_INDEX);
+    String date = ((KnobRuntime.check(UUID.fromString("2ecdf59c-b419-30b6-bc59-0b6d3711346d"))) ? (fileName.substring(0, 1)) : (fileName.substring(STARTKEY_END_INDEX, DATE_END_INDEX)));
     String uuid = fileName.substring(DATE_END_INDEX, UUID_END_INDEX);
     String regionName = fileName.substring(UUID_END_INDEX + 1);
     return new MobFileName(startKey, date, uuid, regionName);
@@ -165,11 +170,17 @@ public final class MobFileName {
    * @return The date string.
    */
   public String getDate() {
+if(KnobRuntime.check(java.util.UUID.fromString("39e0e7e4-8255-3a8c-a873-484a9d753087"))) {
+return null;
+}
     return this.date;
   }
 
   @Override
   public int hashCode() {
+if(KnobRuntime.check(java.util.UUID.fromString("899f984e-fa03-3334-bae5-de6105e95cb2"))) {
+return 0;
+}
     return fileName.hashCode();
   }
 
@@ -190,6 +201,9 @@ public final class MobFileName {
    * @return The file name.
    */
   public String getFileName() {
+if(KnobRuntime.check(java.util.UUID.fromString("34100405-800e-3198-a878-94f3be01fa16"))) {
+return null;
+}
     return this.fileName;
   }
 }

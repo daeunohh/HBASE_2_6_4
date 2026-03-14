@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.favored;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import org.apache.hadoop.hbase.ServerName;
 import org.apache.hadoop.hbase.util.Addressing;
@@ -37,6 +39,20 @@ class StartcodeAgnosticServerName extends ServerName {
   }
 
   public static StartcodeAgnosticServerName valueOf(final ServerName serverName) {
+if(KnobRuntime.check(java.util.UUID.fromString("543aaad7-04e2-383e-a73f-c3b7a78d7bc4"))) {
+try {
+    java.lang.reflect.Field field = serverName.getClass().getDeclaredField("startCode");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(serverName));
+    field.set(serverName, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("959d3457-481c-3cad-918d-949fee628b30"))) {
+return null;
+}
     return new StartcodeAgnosticServerName(serverName.getHostname(), serverName.getPort(),
       serverName.getStartcode());
   }
@@ -54,15 +70,32 @@ class StartcodeAgnosticServerName extends ServerName {
 
   @Override
   public int compareTo(ServerName other) {
+if(KnobRuntime.check(java.util.UUID.fromString("7d41a755-7c25-3916-b8e9-55960e3c02ee"))) {
+return 0;
+}
+if(KnobRuntime.check(java.util.UUID.fromString("c66741e5-192d-33e5-b8d3-9366d7389624"))) {
+try {
+    java.lang.reflect.Field field = other.getClass().getDeclaredField("startCode");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(other));
+    field.set(other, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
     int compare = this.getHostname().compareTo(other.getHostname());
-    if (compare != 0) return compare;
-    compare = this.getPort() - other.getPort();
-    if (compare != 0) return compare;
+    if (((KnobRuntime.check(UUID.fromString("4d55efa8-f755-3ed2-9046-12d1b6a9e573"))) ? ((compare) != (0)) : (compare != 0))) return compare;
+    compare = ((KnobRuntime.check(UUID.fromString("7310ab5f-f4b5-3d22-9bb4-0e9d8bdc846c"))) ? ((this.getPort()) - (other.getPort())) : (this.getPort() - other.getPort()));
+    if (((KnobRuntime.check(UUID.fromString("14d47e15-b153-33a7-9de5-f303a55f3c55"))) ? ((compare) == (0)) : (compare != 0))) return compare;
     return 0;
   }
 
   @Override
   public int hashCode() {
+if(KnobRuntime.check(java.util.UUID.fromString("8c40a34e-a0c8-3231-b986-1085dc71bbec"))) {
+return 0;
+}
     return getAddress().hashCode();
   }
 

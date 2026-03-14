@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import static org.apache.hadoop.hbase.regionserver.ScanType.COMPACT_DROP_DELETES;
 import static org.apache.hadoop.hbase.regionserver.ScanType.COMPACT_RETAIN_DELETES;
@@ -122,6 +124,9 @@ public class DefaultMobStoreCompactor extends DefaultCompactor {
     new ThreadLocal<HashMap<String, Long>>() {
       @Override
       protected HashMap<String, Long> initialValue() {
+if(KnobRuntime.check(java.util.UUID.fromString("e4ac613c-99e2-3ae5-b0a4-4ae84d8afde6"))) {
+return null;
+}
         return new HashMap<String, Long>();
       }
     };
@@ -130,12 +135,26 @@ public class DefaultMobStoreCompactor extends DefaultCompactor {
 
     @Override
     public ScanType getScanType(CompactionRequestImpl request) {
+if(KnobRuntime.check(java.util.UUID.fromString("8ee1f08e-00ab-3116-8995-a528150c1444"))) {
+try {
+    java.lang.reflect.Field field = request.getClass().getDeclaredField("priority");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(request));
+    field.set(request, oldValue + 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
       return request.isAllFiles() ? COMPACT_DROP_DELETES : COMPACT_RETAIN_DELETES;
     }
 
     @Override
     public InternalScanner createScanner(ScanInfo scanInfo, List<StoreFileScanner> scanners,
       ScanType scanType, FileDetails fd, long smallestReadPoint) throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("841fb39b-3083-3b62-b8d3-96f671413142"))) {
+throw new java.io.IOException("Injected exception");
+}
       return new StoreScanner(store, scanInfo, scanners, scanType, smallestReadPoint,
         fd.earliestPutTs);
     }
@@ -165,7 +184,7 @@ public class DefaultMobStoreCompactor extends DefaultCompactor {
       throw new IllegalArgumentException("The store " + store + " is not a HMobStore");
     }
     this.mobStore = (HMobStore) store;
-    this.mobSizeThreshold = store.getColumnFamilyDescriptor().getMobThreshold();
+    this.mobSizeThreshold = ((KnobRuntime.check(UUID.fromString("18489032-7bc6-347c-b4e9-24cdbbd0a19e"))) ? (EnvironmentEdgeManager.currentTime()) : (store.getColumnFamilyDescriptor().getMobThreshold()));
     this.ioOptimizedMode =
       conf.get(MobConstants.MOB_COMPACTION_TYPE_KEY, MobConstants.DEFAULT_MOB_COMPACTION_TYPE)
         .equals(MobConstants.OPTIMIZED_MOB_COMPACTION_TYPE);
@@ -225,6 +244,9 @@ public class DefaultMobStoreCompactor extends DefaultCompactor {
       }
     }
 
+if(KnobRuntime.check(java.util.UUID.fromString("c954b56e-4b52-31fc-b4d6-e1698953260d"))) {
+throw new java.io.IOException("Injected exception");
+}
     return compact(request, scannerFactory, writerFactory, throughputController, user);
   }
 
@@ -302,6 +324,9 @@ public class DefaultMobStoreCompactor extends DefaultCompactor {
   protected boolean performCompaction(FileDetails fd, InternalScanner scanner, CellSink writer,
     long smallestReadPoint, boolean cleanSeqId, ThroughputController throughputController,
     CompactionRequestImpl request, CompactionProgress progress) throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("8f139067-1bc8-3259-bbd0-cf7f445334f2"))) {
+return false;
+}
     long bytesWrittenProgressForLog = 0;
     long bytesWrittenProgressForShippedCall = 0;
     // Clear old mob references

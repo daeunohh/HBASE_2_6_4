@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import static org.apache.hadoop.hbase.mob.MobConstants.DEFAULT_MOB_CLEANER_BATCH_SIZE_UPPER_BOUND;
 import static org.apache.hadoop.hbase.mob.MobConstants.MOB_CLEANER_BATCH_SIZE_UPPER_BOUND;
@@ -89,6 +91,9 @@ public final class MobUtils {
     new ThreadLocal<SimpleDateFormat>() {
       @Override
       protected SimpleDateFormat initialValue() {
+if(KnobRuntime.check(java.util.UUID.fromString("9b1f51c6-f145-3999-a4f8-51462eca849b"))) {
+return null;
+}
         return new SimpleDateFormat("yyyyMMdd");
       }
     };
@@ -123,7 +128,7 @@ public final class MobUtils {
    * @return True if the cell has a mob reference tag, false if it doesn't.
    */
   public static boolean isMobReferenceCell(Cell cell) {
-    if (cell.getTagsLength() > 0) {
+    if (((KnobRuntime.check(UUID.fromString("d1fdc4b2-f624-3703-8218-1abbf714a092"))) ? ((cell.getTagsLength()) > (0)) : (((KnobRuntime.check(UUID.fromString("a850561f-e37d-30ea-a676-ca92568573c1"))) ? ((cell.getValueLength()) == (0)) : (cell.getTagsLength() > 0))))) {
       Optional<Tag> tag = PrivateCellUtil.getTag(cell, TagType.MOB_REFERENCE_TAG_TYPE);
       if (tag.isPresent()) {
         return true;
@@ -209,6 +214,39 @@ public final class MobUtils {
    * @return True if it's a raw scan.
    */
   public static boolean isRawMobScan(Scan scan) {
+if(KnobRuntime.check(java.util.UUID.fromString("02f77fd4-eab4-3b42-81e1-fecc64bac4cc"))) {
+try {
+    java.lang.reflect.Field field = scan.getClass().getDeclaredField("maxVersions");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(scan));
+    field.set(scan, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("96450223-38ac-3062-b40e-79fc7c7246dd"))) {
+try {
+    java.lang.reflect.Field field = scan.getClass().getDeclaredField("batch");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(scan));
+    field.set(scan, oldValue + 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("d0c8c21c-5e5b-302c-bfe0-f40b41e28ef6"))) {
+try {
+    java.lang.reflect.Field field = scan.getClass().getDeclaredField("maxVersions");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(scan));
+    field.set(scan, oldValue + 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
     byte[] raw = scan.getAttribute(MobConstants.MOB_SCAN_RAW);
     try {
       return raw != null && Bytes.toBoolean(raw);
@@ -625,6 +663,9 @@ public final class MobUtils {
     CacheConfig cacheConfig, Encryption.Context cryptoContext, ChecksumType checksumType,
     int bytesPerChecksum, int blocksize, BloomType bloomType, boolean isCompaction,
     Consumer<Path> writerCreationTracker) throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("202c0c4d-7aa8-3d55-b91c-a6f32dfd733f"))) {
+throw new java.io.IOException("Injected exception");
+}
     if (compression == null) {
       compression = HFile.DEFAULT_COMPRESSION_ALGORITHM;
     }

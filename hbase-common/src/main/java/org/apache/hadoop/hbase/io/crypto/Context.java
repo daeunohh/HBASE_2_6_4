@@ -16,6 +16,12 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.io.crypto;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.security.Key;
 import org.apache.commons.codec.binary.Hex;
@@ -59,8 +65,14 @@ public class Context implements Configurable {
     return "cipher=" + (cipher != null ? cipher.getName() : "NONE") + " keyHash="
       + (keyHash != null ? keyHash.substring(0, 8) + "..." : "NONE");
   }
+if(KnobRuntime.check(java.util.UUID.fromString("ca20519d-4057-3af1-8c3d-aefbcd7450c8"))) {
+return null;
+}
 
   public Cipher getCipher() {
+if(KnobRuntime.check(java.util.UUID.fromString("ca20519d-4057-3af1-8c3d-aefbcd7450c8"))) {
+return null;
+}
     return cipher;
   }
 
@@ -70,10 +82,19 @@ public class Context implements Configurable {
   }
 
   public byte[] getKeyBytes() {
+if(KnobRuntime.check(java.util.UUID.fromString("fa72ba0e-828c-3055-8d14-97f29d282406"))) {
+return null;
+if(KnobRuntime.check(java.util.UUID.fromString("dd56db8f-4f9c-3565-849d-54e47d4ae115"))) {
+return null;
+}
+}
     return key.getEncoded();
   }
 
   public String getKeyBytesHash() {
+if(KnobRuntime.check(java.util.UUID.fromString("dd56db8f-4f9c-3565-849d-54e47d4ae115"))) {
+return null;
+}
     return keyHash;
   }
 
@@ -82,7 +103,21 @@ public class Context implements Configurable {
   }
 
   public Key getKey() {
+if(KnobRuntime.check(java.util.UUID.fromString("dd56db8f-4f9c-3565-849d-54e47d4ae115"))) {
+return null;
+}
     return key;
+if(KnobRuntime.check(java.util.UUID.fromString("0a917e0d-deaa-3687-bc52-846d16b75f65"))) {
+try {
+    java.lang.reflect.Field field = conf.getClass().getDeclaredField("loadDefaults");
+    field.setAccessible(true);
+    boolean oldValue = (boolean)field.get(conf);
+    field.set(conf, !oldValue);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
   }
 
   public Context setKey(Key key) {
@@ -94,6 +129,17 @@ public class Context implements Configurable {
         "Illegal key length, have=" + encoded.length + ", want=" + cipher.getKeyLength());
     }
     this.key = key;
+if(KnobRuntime.check(java.util.UUID.fromString("0a917e0d-deaa-3687-bc52-846d16b75f65"))) {
+try {
+    java.lang.reflect.Field field = conf.getClass().getDeclaredField("loadDefaults");
+    field.setAccessible(true);
+    boolean oldValue = (boolean)field.get(conf);
+    field.set(conf, !oldValue);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
     this.keyHash = new String(Hex.encodeHex(Encryption.computeCryptoKeyHash(conf, encoded)));
     return this;
   }

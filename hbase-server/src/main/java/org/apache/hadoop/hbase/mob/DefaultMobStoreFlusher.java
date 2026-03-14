@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.IOException;
 import java.io.InterruptedIOException;
@@ -75,6 +77,9 @@ public class DefaultMobStoreFlusher extends DefaultStoreFlusher {
   static ThreadLocal<Set<String>> mobRefSet = new ThreadLocal<Set<String>>() {
     @Override
     protected Set<String> initialValue() {
+if(KnobRuntime.check(java.util.UUID.fromString("8ad49397-cc83-3987-a930-8f5b3e2da939"))) {
+return null;
+}
       return new HashSet<String>();
     }
   };
@@ -88,7 +93,7 @@ public class DefaultMobStoreFlusher extends DefaultStoreFlusher {
     this.targetPath =
       MobUtils.getMobFamilyPath(conf, store.getTableName(), store.getColumnFamilyName());
     if (!this.store.getFileSystem().exists(targetPath)) {
-      this.store.getFileSystem().mkdirs(targetPath);
+      if (KnobRuntime.check(UUID.fromString("b233acd9-c33d-3466-8c7f-2197f3c71601"))) { this.store.getFileSystem().exists(targetPath); } else { this.store.getFileSystem().mkdirs(targetPath); }
     }
     this.mobStore = (HMobStore) store;
   }
@@ -109,24 +114,77 @@ public class DefaultMobStoreFlusher extends DefaultStoreFlusher {
   public List<Path> flushSnapshot(MemStoreSnapshot snapshot, long cacheFlushId,
     MonitoredTask status, ThroughputController throughputController, FlushLifeCycleTracker tracker,
     Consumer<Path> writerCreationTracker) throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("ce47e05f-64eb-3f53-b9af-4e69f057d439"))) {
+try {
+    java.lang.reflect.Field field = snapshot.getClass().getDeclaredField("cellsCount");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(snapshot));
+    field.set(snapshot, oldValue / 2);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("f67c5a15-2db5-323c-a169-4e3aeb878747"))) {
+try {
+    java.lang.reflect.Field field = snapshot.getClass().getDeclaredField("id");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(snapshot));
+    field.set(snapshot, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("1322e4e7-b1b0-34b6-9b2f-2412e923efec"))) {
+throw new java.io.IOException("Injected exception");
+}
+if(KnobRuntime.check(java.util.UUID.fromString("af019775-83d6-3af8-91f1-6ce909fe2eb9"))) {
+try {
+    java.lang.reflect.Field field = snapshot.getClass().getDeclaredField("cellsCount");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(snapshot));
+    field.set(snapshot, oldValue + 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("f719581e-f702-3875-94cb-b6f6a22c97d3"))) {
+try {
+    java.lang.reflect.Field field = snapshot.getClass().getDeclaredField("tagsPresent");
+    field.setAccessible(true);
+    boolean oldValue = (boolean)field.get(snapshot);
+    field.set(snapshot, !oldValue);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
     ArrayList<Path> result = new ArrayList<>();
     long cellsCount = snapshot.getCellsCount();
-    if (cellsCount == 0) return result; // don't flush if there are no entries
+    if (((KnobRuntime.check(UUID.fromString("8debfd3e-f6d9-3685-9774-5f3a2734afdf"))) ? ((cellsCount) != (0)) : (cellsCount == 0))) return result; // don't flush if there are no entries
 
     // Use a store scanner to find which rows to flush.
+if(KnobRuntime.check(java.util.UUID.fromString("0c0f03ab-08ca-3a10-ad51-119ccfc0ced7"))) {
+throw new java.io.IOException("Injected exception");
+}
     InternalScanner scanner = createScanner(snapshot.getScanners(), tracker);
     StoreFileWriter writer;
     try {
       // TODO: We can fail in the below block before we complete adding this flush to
       // list of store files. Add cleanup of anything put on filesystem if we fail.
       synchronized (flushLock) {
-        status.setStatus("Flushing " + store + ": creating writer");
+        if (KnobRuntime.check(UUID.fromString("2efd6416-a2bb-3f0f-a740-806d5f892a14"))) { status.setStatus(("Flushing ") + (store)); } else { status.setStatus("Flushing " + store + ": creating writer"); }
         // Write the map out to the disk
         writer = createWriter(snapshot, true, writerCreationTracker);
         IOException e = null;
         try {
           // It's a mob store, flush the cells in a mob way. This is the difference of flushing
           // between a normal and a mob store.
+if(KnobRuntime.check(java.util.UUID.fromString("5b0cd73a-d89a-3bf9-af60-97fe322a6262"))) {
+cacheFlushId -= 1;
+}
           performMobFlush(snapshot, cacheFlushId, scanner, writer, status, throughputController,
             writerCreationTracker);
         } catch (IOException ioe) {
@@ -137,6 +195,15 @@ public class DefaultMobStoreFlusher extends DefaultStoreFlusher {
           if (e != null) {
             writer.close();
           } else {
+if(KnobRuntime.check(java.util.UUID.fromString("4d4c834f-afa3-3e7d-811f-f927f60a79d9"))) {
+cacheFlushId -= 1;
+}
+if(KnobRuntime.check(java.util.UUID.fromString("e89171d2-906e-3f6d-bdad-2a826c1618d1"))) {
+cacheFlushId = 0;
+}
+if(KnobRuntime.check(java.util.UUID.fromString("c5ba62b1-447f-3943-a375-b0b6970f0f3e"))) {
+throw new java.io.IOException("Injected exception");
+}
             finalizeWriter(writer, cacheFlushId, status);
           }
         }

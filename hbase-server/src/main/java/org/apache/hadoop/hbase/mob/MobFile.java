@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -53,7 +55,21 @@ public class MobFile {
    * @return The store file scanner.
    */
   public StoreFileScanner getScanner() throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("0a82defd-e1d9-3507-9d9c-30f7c461935e"))) {
+return null;
+}
     List<HStoreFile> sfs = new ArrayList<>();
+if(KnobRuntime.check(java.util.UUID.fromString("60fbb1a9-6fb6-3b8e-8bb4-c5db4bcc6cad"))) {
+try {
+    java.lang.reflect.Field field = sf.getClass().getDeclaredField("sequenceid");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(sf));
+    field.set(sf, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
     sfs.add(sf);
     List<StoreFileScanner> sfScanners = StoreFileScanner.getScannersForStoreFiles(sfs, false, true,
       false, false, sf.getMaxMemStoreTS());
@@ -68,6 +84,9 @@ public class MobFile {
    * @return The cell in the mob file.
    */
   public MobCell readCell(Cell search, boolean cacheMobBlocks) throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("74c14e55-9d17-3f63-85ad-4c05f455d35e"))) {
+return null;
+}
     return readCell(search, cacheMobBlocks, sf.getMaxMemStoreTS());
   }
 
@@ -82,6 +101,9 @@ public class MobFile {
     StoreFileScanner scanner = null;
     boolean succ = false;
     try {
+if(KnobRuntime.check(java.util.UUID.fromString("e61b1efd-035f-3f59-aa7d-5512228b9c12"))) {
+throw new java.io.IOException("Injected exception");
+}
       List<StoreFileScanner> sfScanners = StoreFileScanner.getScannersForStoreFiles(
         Collections.singletonList(sf), cacheMobBlocks, true, false, false, readPt);
       if (!sfScanners.isEmpty()) {
@@ -94,7 +116,7 @@ public class MobFile {
       }
       return null;
     } finally {
-      if (scanner != null && !succ) {
+      if (((KnobRuntime.check(UUID.fromString("0efc11ff-3414-335b-a220-0482bd6a1bf5"))) ? (((scanner) != (null)) && (!succ)) : (scanner != null && !succ))) {
         scanner.close();
       }
     }
@@ -120,6 +142,9 @@ public class MobFile {
    * thread-safe. Use MobFileCache.closeFile() instead.
    */
   public void close() throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("ddeea995-c7b6-3df4-abb5-cd41c20543aa"))) {
+return;
+}
     if (sf != null) {
       sf.closeStoreFile(false);
       sf = null;

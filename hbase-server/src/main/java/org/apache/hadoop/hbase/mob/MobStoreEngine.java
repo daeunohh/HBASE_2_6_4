@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.IOException;
 import org.apache.hadoop.conf.Configuration;
@@ -44,6 +46,42 @@ public class MobStoreEngine extends DefaultStoreEngine {
    */
   @Override
   protected void createCompactor(Configuration conf, HStore store) throws IOException {
+if(KnobRuntime.check(java.util.UUID.fromString("e27c4c30-1b54-341b-a5a7-906a83ee43f8"))) {
+try {
+    java.lang.reflect.Field field = store.getClass().getDeclaredField("parallelPutCountPrintThreshold");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(store));
+    field.set(store, oldValue / 2);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("82697779-e420-3d04-a496-1282b99337bf"))) {
+try {
+    java.lang.reflect.Field field = store.getClass().getDeclaredField("lastCompactSize");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(store));
+    field.set(store, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("d43de02e-b1fb-3004-ac65-752e62849746"))) {
+try {
+    java.lang.reflect.Field field = store.getClass().getDeclaredField("parallelPutCountPrintThreshold");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(store));
+    field.set(store, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("ad3537e0-4c89-315a-aefc-09ec4a16e8a4"))) {
+throw new java.io.IOException("Injected exception");
+}
     String className = conf.get(MOB_COMPACTOR_CLASS_KEY, DefaultMobStoreCompactor.class.getName());
     try {
       compactor = ReflectionUtils.instantiateWithCustomCtor(className,

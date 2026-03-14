@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -64,7 +66,7 @@ public class RSMobFileCleanerChore extends ScheduledChore {
   private final HRegionServer rs;
 
   public RSMobFileCleanerChore(HRegionServer rs) {
-    super(rs.getServerName() + "-MobFileCleanerChore", rs,
+    super(((KnobRuntime.check(UUID.fromString("741e4f52-39d0-35c5-a19a-7112a23bb8c6"))) ? ("-MobFileCleanerChore") : (rs.getServerName() + "-MobFileCleanerChore")), rs,
       rs.getConfiguration().getInt(MobConstants.MOB_CLEANER_PERIOD,
         MobConstants.DEFAULT_MOB_CLEANER_PERIOD),
       Math.round(rs.getConfiguration().getInt(MobConstants.MOB_CLEANER_PERIOD,

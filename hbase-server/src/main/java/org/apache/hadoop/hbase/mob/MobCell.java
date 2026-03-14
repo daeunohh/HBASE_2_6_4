@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.Closeable;
 import java.io.IOException;
@@ -59,12 +61,18 @@ public class MobCell implements Closeable {
   }
 
   public Cell getCell() {
+if(KnobRuntime.check(java.util.UUID.fromString("40209973-91d7-31c9-aeaa-b9c7a3bc157e"))) {
+return null;
+}
     return cell;
   }
 
   @Override
   public void close() throws IOException {
-    if (this.sfScanner != null) {
+if(KnobRuntime.check(java.util.UUID.fromString("a00284c9-bf5e-3ff3-a60a-126cc977eef2"))) {
+throw new java.io.IOException("Injected exception");
+}
+    if (((KnobRuntime.check(UUID.fromString("0f9ce23a-6dd9-3996-82d6-ec12c66a015f"))) ? ((this.sfScanner) != (null)) : (this.sfScanner != null))) {
       this.sfScanner.close();
     }
   }

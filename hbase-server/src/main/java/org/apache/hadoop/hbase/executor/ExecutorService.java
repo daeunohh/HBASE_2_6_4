@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.executor;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.IOException;
 import java.io.Writer;
@@ -84,6 +86,39 @@ public class ExecutorService {
    * @param config Configuration to use for the executor.
    */
   public void startExecutorService(final ExecutorConfig config) {
+if(KnobRuntime.check(java.util.UUID.fromString("cdcaeec3-3089-38b6-adfb-92459256d9ad"))) {
+try {
+    java.lang.reflect.Field field = config.getClass().getDeclaredField("corePoolSize");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(config));
+    field.set(config, oldValue * 2);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("519577fe-0056-3026-a589-d4e0faf9afaa"))) {
+try {
+    java.lang.reflect.Field field = config.getClass().getDeclaredField("corePoolSize");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(config));
+    field.set(config, oldValue + 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("8a71cf83-d913-35d4-be4e-2e64626c4213"))) {
+try {
+    java.lang.reflect.Field field = config.getClass().getDeclaredField("corePoolSize");
+    field.setAccessible(true);
+    int oldValue = ((int)field.get(config));
+    field.set(config, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
     final String name = config.getName();
     Executor hbes = this.executorMap.compute(name, (key, value) -> {
       if (value != null) {
@@ -102,6 +137,9 @@ public class ExecutorService {
   }
 
   public void shutdown() {
+if(KnobRuntime.check(java.util.UUID.fromString("08af0391-a384-38e4-9e11-ef5ebed46487"))) {
+return;
+}
     this.delayedSubmitTimer.shutdownNow();
     for (Entry<String, Executor> entry : this.executorMap.entrySet()) {
       List<Runnable> wasRunning = entry.getValue().threadPoolExecutor.shutdownNow();

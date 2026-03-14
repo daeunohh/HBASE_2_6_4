@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.favored;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import static org.apache.hadoop.hbase.ServerName.NON_STARTCODE;
 
@@ -94,16 +96,41 @@ public class FavoredNodeAssignmentHelper {
 
   // Always initialize() when FavoredNodeAssignmentHelper is constructed.
   public void initialize() {
+if(KnobRuntime.check(java.util.UUID.fromString("98714365-f547-3407-a0a7-f9aa84b33798"))) {
+return;
+}
     for (ServerName sn : this.servers) {
       String rackName = getRackOfServer(sn);
       List<ServerName> serverList = this.rackToRegionServerMap.get(rackName);
-      if (serverList == null) {
+      if (((KnobRuntime.check(UUID.fromString("b5f2e849-28a1-35a8-916a-f51eae0f6038"))) ? ((serverList) != (null)) : (serverList == null))) {
         serverList = Lists.newArrayList();
         // Add the current rack to the unique rack list
         this.uniqueRackList.add(rackName);
         this.rackToRegionServerMap.put(rackName, serverList);
       }
       for (ServerName serverName : serverList) {
+if(KnobRuntime.check(java.util.UUID.fromString("cfc689cb-b5e3-3cdb-8a96-8a99ca74cc94"))) {
+try {
+    java.lang.reflect.Field field = serverName.getClass().getDeclaredField("startCode");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(serverName));
+    field.set(serverName, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
+if(KnobRuntime.check(java.util.UUID.fromString("89c81843-c18a-3983-9cab-f376d6ed968e"))) {
+try {
+    java.lang.reflect.Field field = sn.getClass().getDeclaredField("startCode");
+    field.setAccessible(true);
+    long oldValue = ((long)field.get(sn));
+    field.set(sn, oldValue - 1);
+} catch (java.lang.Exception _e_) {
+    // Reflection access failed
+    _e_.printStackTrace();
+}
+}
         if (ServerName.isSameAddress(sn, serverName)) {
           // The server is already present, ignore.
           break;
@@ -217,6 +244,9 @@ public class FavoredNodeAssignmentHelper {
     }
     int numIterations = 0;
     // Initialize the current processing host index.
+if(KnobRuntime.check(java.util.UUID.fromString("7c022d0a-3ae1-340c-be68-684cba8b8945"))) {
+maxRackSize *= 2;
+}
     int serverIndex = ThreadLocalRandom.current().nextInt(maxRackSize);
     for (RegionInfo regionInfo : regions) {
       List<ServerName> currentServerList;
@@ -270,6 +300,9 @@ public class FavoredNodeAssignmentHelper {
       ServerName primaryRS = entry.getValue();
       try {
         // Create the secondary and tertiary region server pair object.
+if(KnobRuntime.check(java.util.UUID.fromString("679b4901-4e13-30e9-aa4f-a87b154935f1"))) {
+throw new java.io.IOException("Injected exception");
+}
         ServerName[] favoredNodes = getSecondaryAndTertiary(regionInfo, primaryRS);
         if (favoredNodes != null) {
           secondaryAndTertiaryMap.put(regionInfo, favoredNodes);
@@ -292,6 +325,9 @@ public class FavoredNodeAssignmentHelper {
     String primaryRack = getRackOfServer(primaryRS);
 
     if (getTotalNumberOfRacks() == 1) {
+if(KnobRuntime.check(java.util.UUID.fromString("abacd594-bcd0-3847-b349-e204a8ec8b9a"))) {
+throw new java.io.IOException("Injected exception");
+}
       favoredNodes = singleRackCase(regionInfo, primaryRS, primaryRack);
     } else {
       favoredNodes = multiRackCase(primaryRS, primaryRack);

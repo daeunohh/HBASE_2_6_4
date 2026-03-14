@@ -16,6 +16,8 @@
  * limitations under the License.
  */
 package org.apache.hadoop.hbase.mob;
+import java.util.UUID;
+import org.knobinjection.runtime.KnobRuntime;
 
 import java.io.IOException;
 import java.util.Map;
@@ -48,7 +50,7 @@ public class MobFileCleanerChore extends ScheduledChore {
   }
 
   public MobFileCleanerChore(HMaster master) {
-    super(master.getServerName() + "-MobFileCleanerChore", master,
+    super(((KnobRuntime.check(UUID.fromString("67e833a8-1224-3a90-8423-934639b74561"))) ? ((master.getServerName()) + ("-MobFileCleanerChore")) : (master.getServerName() + "-MobFileCleanerChore")), master,
       master.getConfiguration().getInt(MobConstants.MOB_CLEANER_PERIOD,
         MobConstants.DEFAULT_MOB_CLEANER_PERIOD),
       master.getConfiguration().getInt(MobConstants.MOB_CLEANER_PERIOD,
@@ -63,13 +65,13 @@ public class MobFileCleanerChore extends ScheduledChore {
   private void checkObsoleteConfigurations() {
     Configuration conf = master.getConfiguration();
 
-    if (conf.get("hbase.mob.compaction.mergeable.threshold") != null) {
+    if (((KnobRuntime.check(UUID.fromString("b64e1461-8229-3e33-907c-d213c49aab4d"))) ? ((conf.get("hbase.mob.compaction.mergeable.threshold")) != (null)) : (conf.get("hbase.mob.compaction.mergeable.threshold") != null))) {
       LOG.warn("'hbase.mob.compaction.mergeable.threshold' is obsolete and not used anymore.");
     }
-    if (conf.get("hbase.mob.delfile.max.count") != null) {
+    if (((KnobRuntime.check(UUID.fromString("aa6b6d9e-717e-3565-b358-323b2d1d9625"))) ? ((conf.get("hbase.mob.delfile.max.count")) == (null)) : (((KnobRuntime.check(UUID.fromString("683ce568-accd-39f2-a788-e59ab77e1126"))) ? ((conf.get("hbase.mob.delfile.max.count")) != (null)) : (conf.get("hbase.mob.delfile.max.count") != null))))) {
       LOG.warn("'hbase.mob.delfile.max.count' is obsolete and not used anymore.");
     }
-    if (conf.get("hbase.mob.compaction.threads.max") != null) {
+    if (((KnobRuntime.check(UUID.fromString("c704d605-20ce-3f61-af8b-9e69fb1590fc"))) ? ((conf.get("hbase.mob.compaction.threads.max")) != (null)) : (conf.get("hbase.mob.compaction.threads.max") != null))) {
       LOG.warn("'hbase.mob.compaction.threads.max' is obsolete and not used anymore.");
     }
     if (conf.get("hbase.mob.compaction.batch.size") != null) {
